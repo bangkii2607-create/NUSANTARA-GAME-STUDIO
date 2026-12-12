@@ -254,11 +254,13 @@ func _update_race(delta: float) -> void:
 		distance = TRACK_LENGTH
 		race_started = false
 		status_label.text = "FINISH! Waktu: %.2f detik" % race_time
-	_sync_race_state.rpc_unreliable(speed, distance, gear)
+	_sync_race_state.rpc(speed, distance, gear)
 
 @rpc("any_peer", "call_remote", "unreliable")
 func _sync_race_state(new_speed: float, new_distance: float, new_gear: int) -> void:
 	if multiplayer.is_server():
+		for peer_id in multiplayer.get_peers():
+			_sync_race_state.rpc_id(peer_id, new_speed, new_distance, new_gear)
 		return
 	speed = new_speed
 	distance = new_distance
