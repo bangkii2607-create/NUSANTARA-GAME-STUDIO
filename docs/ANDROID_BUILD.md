@@ -1,28 +1,23 @@
-# Android build guide
+# Android build
 
-This project is a Godot starter scaffold. A successful APK/AAB has not yet been produced.
+## Debug APK (cloud build)
 
-## Requirements
-- Godot 4.x matching the project version.
-- Matching Godot export templates.
-- Android SDK and Android build tools.
-- JDK version supported by the selected Godot release.
-- A release keystore for publishing.
+The repository includes an Android export preset and a GitHub Actions workflow at `.github/workflows/android-apk.yml`.
 
-## Export APK for testing
-1. Open the project in Godot.
-2. Install export templates from the Editor menu.
-3. Configure Android SDK and Java SDK paths in Editor Settings.
-4. Open Project > Export and add an Android preset.
-5. Set the package name and version.
-6. Export a debug APK and install it on a test device.
+1. Open the repository's **Actions** tab.
+2. Select **Android APK build**.
+3. Press **Run workflow** and confirm.
+4. Wait for the run to finish. If successful, open the run's **Artifacts** section and download `nusantara-game-studio-debug-apk`.
+5. Install the APK on an Android test device and verify launch, touch input, and editor screens.
 
-## Export AAB for Google Play
-1. Create and safely back up a release keystore.
-2. Configure the Android export preset to use the release keystore.
-3. Increase the version code for each release.
-4. Enable Gradle build if required by the selected Godot release.
-5. Export an Android App Bundle (.aab).
-6. Test the bundle using an appropriate Android testing workflow before publishing.
+The workflow uses Godot 4.3 export templates and installs Android SDK tools in the GitHub-hosted runner. This workflow produces a debug APK for testing, not a Play Store release.
 
-Never commit keystore files, passwords, API keys, or signing credentials to GitHub.
+## AAB / Play Store release
+
+An Android App Bundle requires Godot's Gradle Android build template. A Play Store release also requires a private, non-debug signing keystore and credentials. Do not commit keystore files or passwords to this public repository. Configure them as encrypted GitHub Actions secrets only after the owner has generated and safely backed up their own signing key.
+
+The AAB workflow is intentionally not enabled yet: the Gradle template and secure release-signing secrets have not been supplied. Never use a debug key for a production Play Store release.
+
+## Validation limits
+
+A successful headless Godot smoke test is not the same as an Android export or a real-device test. Mark the Android build complete only after the workflow produces the APK and it has been installed and tested on a physical Android device.
