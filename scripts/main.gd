@@ -59,8 +59,8 @@ func _build_ui() -> void:
     project_info.add_theme_color_override("font_color", MUTED)
     project_card.add_child(project_info)
 
-    content.add_child(_action_button("CREATE 2D PROJECT", "2D workspace selected. Editor tools are planned for the next milestone."))
-    content.add_child(_action_button("CREATE 3D PROJECT", "3D workspace selected. Editor tools are planned for the next milestone."))
+    content.add_child(_action_button("CREATE 2D PROJECT", "res://scenes/editor_2d.tscn"))
+    content.add_child(_action_button("CREATE 3D PROJECT", "res://scenes/editor_3d.tscn"))
 
     var section := Label.new()
     section.text = "DEVELOPMENT STATUS"
@@ -71,7 +71,7 @@ func _build_ui() -> void:
     var status := _card()
     content.add_child(status)
     var status_text := Label.new()
-    status_text.text = "✓ Project scaffold\n✓ Mobile dashboard\n○ 2D editor tools\n○ 3D editor tools\n○ Android APK/AAB build"
+    status_text.text = "✓ Project scaffold\n✓ Mobile dashboard\n✓ 2D drawing workspace (starter)\n✓ 3D preview workspace (starter)\n○ Android APK/AAB build"
     status_text.add_theme_color_override("font_color", MUTED)
     status_text.add_theme_font_size_override("font_size", 15)
     status.add_child(status_text)
@@ -94,7 +94,7 @@ func _card() -> PanelContainer:
     panel.add_theme_stylebox_override("panel", style)
     return panel
 
-func _action_button(caption: String, message: String) -> Button:
+func _action_button(caption: String, target_scene: String) -> Button:
     var button := Button.new()
     button.text = caption
     button.custom_minimum_size = Vector2(0, 58)
@@ -104,7 +104,11 @@ func _action_button(caption: String, message: String) -> Button:
     normal.bg_color = ACCENT
     normal.set_corner_radius_all(12)
     button.add_theme_stylebox_override("normal", normal)
-    button.pressed.connect(func() -> void: _show_notice(message))
+    button.pressed.connect(func() -> void:
+        var error := get_tree().change_scene_to_file(target_scene)
+        if error != OK:
+            _show_notice("Could not open workspace. Error code: %s" % error)
+    )
     return button
 
 func _show_notice(message: String) -> void:
