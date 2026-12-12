@@ -1,0 +1,9 @@
+.godot/
+.import/
+.export/
+.export_template/
+android/build/
+android/.gradle/
+*.keystore
+*.jks
+.env
