@@ -68,6 +68,7 @@ func _build() -> void:
     fill.position = Vector3(2, 2, 2)
     fill.light_energy = 0.7
     world.add_child(fill)
+
     var floor := MeshInstance3D.new()
     var floor_mesh := PlaneMesh.new()
     floor_mesh.size = Vector2(8, 8)
@@ -75,8 +76,9 @@ func _build() -> void:
     floor.position.y = -1.1
     var floor_mat := StandardMaterial3D.new()
     floor_mat.albedo_color = Color("#26364d")
-    floor.mesh.surface_set_material(0, floor_mat)
+    floor.material_override = floor_mat
     world.add_child(floor)
+
     model = MeshInstance3D.new()
     model.mesh = BoxMesh.new()
     var mat := StandardMaterial3D.new()
