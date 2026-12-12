@@ -1,0 +1,28 @@
+name: NUSANTARA DRAG RACING - Godot validation
+
+on:
+  push:
+    paths:
+      - "NUSANTARA-DRAG-RACING/**"
+      - ".github/workflows/drag-racing-godot.yml"
+  pull_request:
+    paths:
+      - "NUSANTARA-DRAG-RACING/**"
+      - ".github/workflows/drag-racing-godot.yml"
+  workflow_dispatch:
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+      - name: Install Godot 4.3
+        uses: chickensoft-games/setup-godot@v2
+        with:
+          version: 4.3.0
+          use-dotnet: false
+      - name: Import project and parse scripts
+        run: godot --headless --editor --path NUSANTARA-DRAG-RACING --quit
+      - name: Headless startup smoke test
+        run: godot --headless --path NUSANTARA-DRAG-RACING --quit-after 3
